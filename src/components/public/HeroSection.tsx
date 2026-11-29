@@ -14,7 +14,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme }) => {
   return (
     <section
       id="home"
-      className="relative overflow-hidden py-16 sm:py-24 lg:py-26"
+      className="scroll-mt-[72px] relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24"
     >
       {/* Subtle radial glow matching reference */}
       <div

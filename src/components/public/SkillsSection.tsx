@@ -102,7 +102,7 @@ export const SkillsSection: React.FC = () => {
   return (
     <section
       id="skills"
-      className="py-20 sm:py-24 border-t border-[#e2e8f0]/80 dark:border-slate-800/80"
+      className="scroll-mt-[32px] sm:scroll-mt-[24px] pt-16 pb-16 sm:pt-20 sm:pb-24 border-t border-[#e2e8f0]/80 dark:border-slate-800/80"
     >
       <div className="mx-auto max-w-[1080px] px-6">
         {/* Section Heading */}

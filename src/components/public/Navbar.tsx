@@ -19,20 +19,32 @@ const NAV_ITEMS = [
 export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    setMobileMenuOpen(false);
+    if (href === '#home') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#f8fafc]/88 dark:bg-[#09090b]/88 backdrop-blur-lg border-b border-slate-200/85 dark:border-slate-800/85">
+    <header className="sticky top-0 z-40 w-full bg-[#f8fafc]/90 dark:bg-[#09090b]/90 backdrop-blur-lg border-b border-slate-200/85 dark:border-slate-800/85">
       <div className="mx-auto flex h-[72px] max-w-[1080px] items-center justify-between px-6">
         {/* Left Brand */}
         <motion.a
           href="#home"
+          onClick={(e) => handleNavClick(e, '#home')}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.96 }}
           transition={{ type: 'spring', stiffness: 450, damping: 28 }}
           className="inline-flex items-center gap-2.5 font-display text-[19px] font-bold tracking-tight text-[#111827] dark:text-slate-50"
           aria-label="Ilham Fazril, kembali ke beranda"
         >
-          <span className="grid h-9 w-9 place-items-center rounded-[11px] bg-[#111827] text-white dark:bg-slate-100 dark:text-[#09090b] text-[15px] tracking-tighter">
-            {PORTFOLIO_PROFILE.monogram}.
+          <span className="grid h-9 w-9 place-items-center rounded-[11px] bg-[#111827] text-white dark:bg-slate-100 dark:text-[#09090b] text-[15px] tracking-tight">
+            {PORTFOLIO_PROFILE.monogram}
           </span>
           <span>
             {PORTFOLIO_PROFILE.brandPrefix}
@@ -51,6 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
             <motion.a
               key={item.href}
               href={item.href}
+              onClick={(e) => handleNavClick(e, item.href)}
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
               transition={{ type: 'spring', stiffness: 450, damping: 28 }}
@@ -126,15 +139,15 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
+      {/* Mobile Dropdown (absolute so header height stays constant at 72px) */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#e2e8f0] dark:border-slate-800 bg-[#f8fafc] dark:bg-[#09090b] px-5 pb-5 pt-3">
+        <div className="md:hidden absolute top-[72px] left-0 right-0 border-b border-[#e2e8f0] dark:border-slate-800 bg-[#f8fafc]/98 dark:bg-[#09090b]/98 backdrop-blur-lg px-5 pb-5 pt-3 shadow-lg shadow-slate-900/5 dark:shadow-black/40">
           <nav className="flex flex-col gap-1" aria-label="Navigasi seluler">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => handleNavClick(e, item.href)}
                 className="rounded-lg px-3 py-2.5 text-sm font-semibold text-[#475569] dark:text-slate-300 transition-colors hover:bg-slate-200/70 hover:text-[#2563eb] active:bg-slate-200 dark:hover:bg-slate-800 dark:hover:text-blue-400"
               >
                 {item.label}

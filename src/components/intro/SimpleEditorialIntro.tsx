@@ -55,7 +55,7 @@ export const SimpleEditorialIntro: React.FC<SimpleEditorialIntroProps> = ({
               className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#111827] text-white dark:bg-slate-100 dark:text-[#09090b] shadow-lg shadow-blue-600/10"
             >
               <span className="font-display text-base font-bold tracking-tight">
-                {PORTFOLIO_PROFILE.monogram}.
+                {PORTFOLIO_PROFILE.monogram}
               </span>
             </motion.div>
 

@@ -36,7 +36,7 @@ function createBackplateTexture(isDark: boolean): THREE.CanvasTexture {
     ctx.font = '700 62px "Space Grotesk", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('IF.', 512, 332);
+    ctx.fillText('IF', 512, 332);
 
     // Name
     ctx.fillStyle = isDark ? '#f8fafc' : '#111827';

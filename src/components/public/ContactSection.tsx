@@ -9,7 +9,10 @@ export const ContactSection: React.FC = () => {
   const { whatsapp, instagram } = PORTFOLIO_CONTACTS;
 
   return (
-    <section id="contact" className="pt-8 pb-20 sm:pb-24">
+    <section
+      id="contact"
+      className="scroll-mt-[52px] sm:scroll-mt-[40px] pt-10 pb-16 sm:pt-14 sm:pb-24"
+    >
       <div className="mx-auto max-w-[1080px] px-6">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
