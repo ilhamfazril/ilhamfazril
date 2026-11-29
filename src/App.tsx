@@ -15,7 +15,6 @@ const INTRO_SESSION_KEY = 'ilham_editorial_intro_seen';
 export function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [showIntro, setShowIntro] = useState<boolean>(false);
-  const [ready, setReady] = useState<boolean>(false);
 
   useEffect(() => {
     try {
@@ -32,8 +31,6 @@ export function App() {
       }
     } catch {
       document.documentElement.classList.remove('dark');
-    } finally {
-      setReady(true);
     }
   }, []);
 
@@ -58,10 +55,6 @@ export function App() {
     }
     setShowIntro(false);
   };
-
-  if (!ready) {
-    return <div className="min-h-screen bg-[#f8fafc] dark:bg-[#09090b]" />;
-  }
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-[#111827] dark:bg-[#09090b] dark:text-slate-100 transition-colors duration-300">

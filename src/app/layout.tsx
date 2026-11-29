@@ -10,44 +10,62 @@ export const viewport: Viewport = {
   ],
 };
 
+const SITE_URL = 'https://www.ilhamfazril.my.id';
+const SITE_TITLE = 'Ilham Fazril — Web Developer & Software Engineer';
+const SITE_DESCRIPTION =
+  'Portofolio resmi Ilham Fazril, Web Developer & Software Engineer dari Cimahi. Jelajahi keahlian pemrograman web, riwayat pendidikan, dan kontak resmi.';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ilhamfazril.my.id'),
-  title: 'Ilham Fazril — Web Developer & Software Engineer',
-  description:
-    'Portofolio resmi Ilham Fazril — Web Developer, Web Programmer, dan Software Engineer dari Cimahi, Jawa Barat.',
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   keywords: [
     'Ilham Fazril',
-    'Web Developer',
-    'Web Programming',
-    'Software Engineer',
+    'ilhamfazril',
+    'www.ilhamfazril.my.id',
     'Web Developer Cimahi',
+    'Software Engineer',
+    'Web Programming',
     'SMK Pusdikhubad Cimahi',
-    'ilhamfazril.my.id',
+    'Rekayasa Perangkat Lunak',
   ],
-  authors: [{ name: 'Ilham Fazril', url: 'https://ilhamfazril.my.id' }],
+  authors: [{ name: 'Ilham Fazril', url: `${SITE_URL}/` }],
   creator: 'Ilham Fazril',
   publisher: 'Ilham Fazril',
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
   alternates: {
-    canonical: 'https://ilhamfazril.my.id/',
+    canonical: `${SITE_URL}/`,
   },
   openGraph: {
     type: 'website',
-    url: 'https://ilhamfazril.my.id/',
-    title: 'Ilham Fazril — Web Developer & Software Engineer',
-    description:
-      'Portofolio resmi Ilham Fazril — Web Developer, Web Programmer, dan Software Engineer dari Cimahi, Jawa Barat.',
-    siteName: 'ilham.dev',
+    url: `${SITE_URL}/`,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: 'Ilham Fazril — ilham.dev',
     locale: 'id_ID',
+    images: [
+      {
+        url: '/assets/aistudio/1795012435733_3b2cfe7e.jpg',
+        width: 2048,
+        height: 2048,
+        alt: 'Ilham Fazril — Web Developer & Software Engineer',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ilham Fazril — Web Developer & Software Engineer',
-    description:
-      'Portofolio resmi Ilham Fazril — Web Developer, Web Programmer, dan Software Engineer.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ['/assets/aistudio/1795012435733_3b2cfe7e.jpg'],
   },
 };
 
@@ -56,10 +74,16 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Person',
-      '@id': 'https://ilhamfazril.my.id/#person',
+      '@id': `${SITE_URL}/#person`,
       name: 'Ilham Fazril',
+      alternateName: ['ilham.dev', '@itzz.hamzzz'],
       jobTitle: 'Web Developer & Software Engineer',
-      url: 'https://ilhamfazril.my.id/',
+      description: SITE_DESCRIPTION,
+      url: `${SITE_URL}/`,
+      image: `${SITE_URL}/assets/aistudio/1795012435733_3b2cfe7e.jpg`,
+      sameAs: [
+        'https://www.instagram.com/itzz.hamzzz?knvt=MWZqYzUwYng4ODUyMg==',
+      ],
       alumniOf: {
         '@type': 'EducationalOrganization',
         name: 'SMK Pusdikhubad Cimahi',
@@ -74,21 +98,33 @@ const jsonLd = {
         'Web Development',
         'Web Programming',
         'Software Engineering',
-        'Next.js',
-        'React',
         'TypeScript',
+        'React',
+        'Next.js',
         'PHP',
-        'SQL Databases',
+        'Laravel',
+        'MySQL',
+        'PostgreSQL',
         'Web NFC',
       ],
     },
     {
+      '@type': 'ProfilePage',
+      '@id': `${SITE_URL}/#profilepage`,
+      url: `${SITE_URL}/`,
+      name: SITE_TITLE,
+      mainEntity: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      inLanguage: 'id-ID',
+    },
+    {
       '@type': 'WebSite',
-      '@id': 'https://ilhamfazril.my.id/#website',
-      url: 'https://ilhamfazril.my.id/',
-      name: 'Ilham Fazril — Web Developer & Software Engineer',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: 'Ilham Fazril — ilham.dev',
       publisher: {
-        '@id': 'https://ilhamfazril.my.id/#person',
+        '@id': `${SITE_URL}/#person`,
       },
       inLanguage: 'id-ID',
     },

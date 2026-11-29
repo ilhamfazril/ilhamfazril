@@ -1,10 +1,27 @@
 'use client';
 
 import React from 'react';
+import dynamic from 'next/dynamic';
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO_PROFILE } from '../../data/portfolioData';
-import { Portrait3DShowcase } from './Portrait3DShowcase';
+
+const Portrait3DShowcase = dynamic(
+  () =>
+    import('./Portrait3DShowcase').then((mod) => mod.Portrait3DShowcase),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full aspect-square rounded-2xl border border-[#dbeafe] dark:border-slate-800 bg-[#eff6ff] dark:bg-slate-900 overflow-hidden">
+        <img
+          src={PORTFOLIO_PROFILE.photoSrc}
+          alt={PORTFOLIO_PROFILE.photoAlt}
+          className="h-full w-full object-cover"
+        />
+      </div>
+    ),
+  }
+);
 
 interface HeroSectionProps {
   theme: 'light' | 'dark';
@@ -26,9 +43,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-14">
           {/* Left Column: Hero Content */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0.99, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7 flex flex-col items-start"
           >
             <p className="inline-flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[2px] text-[#2563eb] dark:text-blue-400 mb-4">
@@ -75,9 +92,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme }) => {
 
           {/* Right Column: Developer Card with 3D Interactive Portrait */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0.99, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
             <div className="w-full max-w-[380px] rounded-[23px] border border-[#e2e8f0] dark:border-slate-800 bg-white dark:bg-[#111827] p-6 sm:p-7 shadow-[0_24px_70px_rgba(15,23,42,0.07)] dark:shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
