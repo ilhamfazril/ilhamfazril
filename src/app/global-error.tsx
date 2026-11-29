@@ -9,20 +9,21 @@ export default function GlobalError({
 }) {
   return (
     <html lang="id">
-      <body className="bg-black text-stone-100 flex items-center justify-center min-h-screen font-sans">
+      <body className="bg-[#f8fafc] text-[#111827] dark:bg-[#09090b] dark:text-slate-100 flex items-center justify-center min-h-screen font-sans">
         <div className="text-center p-8 max-w-md mx-auto">
-          <div className="w-12 h-12 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto mb-4 text-cyan-400 font-bold">
+          <div className="w-12 h-12 rounded-[12px] bg-[#eff6ff] dark:bg-blue-950/60 border border-[#dbeafe] dark:border-blue-800/50 text-[#2563eb] dark:text-blue-400 flex items-center justify-center mx-auto mb-5 font-mono-tabular text-sm font-bold">
             !
           </div>
-          <h2 className="text-xl font-bold mb-2 text-white">
+          <h2 className="font-display text-xl font-bold mb-2">
             Terjadi Kesalahan Sistem
           </h2>
-          <p className="text-stone-400 mb-6 text-sm">
-            {error?.message || 'Gagal memuat sistem portofolio.'}
+          <p className="text-[#64748b] dark:text-slate-400 mb-6 text-sm leading-relaxed">
+            {error?.message || 'Gagal memuat halaman portofolio.'}
           </p>
           <button
+            type="button"
             onClick={() => reset()}
-            className="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-black font-semibold rounded-xl text-sm transition-colors cursor-pointer"
+            className="rounded-[11px] px-6 py-3 bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold text-sm transition-colors cursor-pointer"
           >
             Muat Ulang
           </button>

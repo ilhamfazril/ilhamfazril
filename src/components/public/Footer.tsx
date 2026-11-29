@@ -1,95 +1,70 @@
+'use client';
+
 import React from 'react';
-import { usePortfolio } from '../../context/PortfolioContext';
-import { BrandLogo } from '../common/BrandLogo';
-import { 
-  ArrowUp, 
-  Sparkles, 
-  Radio, 
-  Code2,
-  Play
-} from 'lucide-react';
-import { sound } from '../../utils/soundEffects';
+import { motion } from 'motion/react';
+import { ArrowUp, Instagram, MessageCircle } from 'lucide-react';
+import { PORTFOLIO_CONTACTS, PORTFOLIO_PROFILE } from '../../data/portfolioData';
 
 export const Footer: React.FC = () => {
-  const { auth, setViewMode, setShowAuthModal, setAuthModalTab, setShowWebsiteIntro } = usePortfolio();
-
   const scrollToTop = () => {
-    sound.playClick();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleDevLogin = () => {
-    sound.playClick();
-    if (auth.isAuthenticated) {
-      setViewMode('admin');
-    } else {
-      setAuthModalTab('credentials');
-      setShowAuthModal(true);
-    }
-  };
-
   return (
-    <footer className="border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-black py-12 relative overflow-hidden w-full max-w-full">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-stone-200 dark:border-stone-800">
-          <div className="flex flex-col items-center md:items-start gap-2">
-            <BrandLogo size="lg" />
-            <p className="text-xs font-mono-tech text-stone-700 dark:text-stone-300 mt-2 text-center md:text-left max-w-sm">
-              Membangun arsitektur antarmuka digital berkelas, integrasi hardware Web NFC 13.56 MHz, dan performa tinggi.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3.5">
-            {/* Replay Video Intro */}
-            <button
-              id="footer-replay-intro-btn"
-              onClick={() => {
-                sound.playClick();
-                window.scrollTo({ top: 0, behavior: 'instant' });
-                setShowWebsiteIntro(true);
-              }}
-              className="px-4 py-2.5 rounded-xl bg-cyan-950/60 border border-cyan-500/40 hover:border-cyan-400 text-cyan-300 text-xs font-mono-tech flex items-center gap-2 transition-all cursor-pointer shadow-md font-bold"
-              title="Putar Ulang Video Intro Sinematik"
-            >
-              <Play size={14} className="fill-cyan-400 text-cyan-400" />
-              <span>Putar Ulang Video Intro</span>
-            </button>
-
-            {/* Developer Mode Quick Trigger */}
-            <button
-              id="footer-dev-portal-btn"
-              onClick={handleDevLogin}
-              className="px-4 py-2.5 rounded-xl bg-stone-900 border border-cyan-500/50 hover:border-cyan-400 text-cyan-300 text-xs font-mono-tech flex items-center gap-2 transition-all cursor-pointer shadow-md font-bold"
-            >
-              <Radio size={14} className="text-cyan-400" />
-              <span>{auth.isAuthenticated ? 'Dashboard Developer (Aktif)' : 'Developer Gateway (NFC 13.56 MHz)'}</span>
-            </button>
-
-            {/* Back to Top */}
-            <button
-              onClick={scrollToTop}
-              className="p-2.5 rounded-xl border border-stone-300 dark:border-stone-800 text-stone-800 dark:text-stone-200 hover:text-cyan-600 dark:hover:text-cyan-300 hover:border-cyan-500/50 bg-stone-100 dark:bg-stone-900 transition-all cursor-pointer"
-              title="Kembali ke Atas"
-            >
-              <ArrowUp size={16} />
-            </button>
-          </div>
-        </div>
-
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-tech text-stone-700 dark:text-stone-300">
-          <div>
-            © {new Date().getFullYear()} <strong className="text-black dark:text-white font-bold">ILHAM FAZRIL</strong>. Hak Cipta Dilindungi.
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5">
-              <span>Pure Monochrome with Cyber Cyan</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-              <span className="text-black dark:text-white font-bold">Web NFC 13.56 MHz</span>
+    <footer className="border-t border-[#e2e8f0] dark:border-slate-800">
+      <div className="mx-auto flex min-h-[90px] max-w-[1080px] flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-6 py-6">
+        <div>
+          <div className="font-display text-[15px] font-bold text-[#111827] dark:text-slate-50">
+            {PORTFOLIO_PROFILE.brandPrefix}
+            <span className="text-[#2563eb] dark:text-blue-400">
+              {PORTFOLIO_PROFILE.brandSuffix}
             </span>
           </div>
+          <p className="mt-1 text-[12px] text-[#64748b] dark:text-slate-400">
+            © 2026 {PORTFOLIO_PROFILE.name} · {PORTFOLIO_PROFILE.location}
+          </p>
         </div>
 
+        <div className="flex items-center gap-3">
+          <motion.a
+            href={PORTFOLIO_CONTACTS.whatsapp.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp Ilham Fazril"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.92 }}
+            transition={{ type: 'spring', stiffness: 450, damping: 24 }}
+            className="grid h-9 w-9 place-items-center rounded-lg text-[#64748b] dark:text-slate-400 transition-colors hover:bg-slate-200/70 hover:text-[#2563eb] active:bg-slate-300/70 dark:hover:bg-slate-800 dark:hover:text-blue-400"
+          >
+            <MessageCircle className="h-[18px] w-[18px]" />
+          </motion.a>
+
+          <motion.a
+            href={PORTFOLIO_CONTACTS.instagram.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram Ilham Fazril"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.92 }}
+            transition={{ type: 'spring', stiffness: 450, damping: 24 }}
+            className="grid h-9 w-9 place-items-center rounded-lg text-[#64748b] dark:text-slate-400 transition-colors hover:bg-slate-200/70 hover:text-[#2563eb] active:bg-slate-300/70 dark:hover:bg-slate-800 dark:hover:text-blue-400"
+          >
+            <Instagram className="h-[18px] w-[18px]" />
+          </motion.a>
+
+          <motion.button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Kembali ke atas"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.94 }}
+            transition={{ type: 'spring', stiffness: 450, damping: 24 }}
+            className="ml-1 inline-flex items-center gap-1.5 rounded-[10px] border border-[#e2e8f0] dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-[#111827] dark:text-slate-200 transition-colors hover:bg-slate-100 hover:border-slate-300 hover:text-[#2563eb] active:bg-slate-200 dark:hover:bg-slate-800 dark:hover:text-blue-400 dark:active:bg-slate-700 cursor-pointer"
+          >
+            <span>Ke Atas</span>
+            <ArrowUp className="h-3.5 w-3.5" />
+          </motion.button>
+        </div>
       </div>
     </footer>
   );

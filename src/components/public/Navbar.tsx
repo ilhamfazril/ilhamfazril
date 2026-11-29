@@ -1,202 +1,157 @@
-import React, { useState, useEffect } from 'react';
-import { usePortfolio } from '../../context/PortfolioContext';
-import { BrandLogo } from '../common/BrandLogo';
-import { 
-  Sun, 
-  Moon, 
-  Volume2, 
-  VolumeX, 
-  ShieldCheck, 
-  Menu, 
-  X, 
-  Radio
-} from 'lucide-react';
-import { sound } from '../../utils/soundEffects';
+'use client';
 
-export const Navbar: React.FC = () => {
-  const { 
-    theme, 
-    toggleTheme, 
-    soundEnabled, 
-    toggleSound, 
-    auth, 
-    setViewMode, 
-    setShowAuthModal, 
-    setAuthModalTab 
-  } = usePortfolio();
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+import { PORTFOLIO_PROFILE } from '../../data/portfolioData';
 
-  const [scrolled, setScrolled] = useState(false);
+interface NavbarProps {
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
+}
+
+const NAV_ITEMS = [
+  { label: 'Beranda', href: '#home' },
+  { label: 'Keahlian', href: '#skills' },
+  { label: 'Pendidikan', href: '#education' },
+];
+
+export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { label: 'Panduan', href: '#quick-guide' },
-    { label: 'Tentang', href: '#about' },
-    { label: 'Pendidikan', href: '#education' },
-    { label: 'Portofolio', href: '#projects' },
-    { label: 'Keahlian', href: '#skills' },
-    { label: 'Kontak', href: '#contact' },
-  ];
-
-  const handleNavClick = (href: string) => {
-    sound.playHover();
-    setMobileMenuOpen(false);
-    const elem = document.querySelector(href);
-    if (elem) {
-      elem.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleDevPortalClick = () => {
-    sound.playClick();
-    if (auth.isAuthenticated) {
-      setViewMode('admin');
-    } else {
-      setAuthModalTab('credentials');
-      setShowAuthModal(true);
-    }
-  };
-
   return (
-    <nav
-      id="main-navbar"
-      className={`w-full transition-all duration-300 ${
-        scrolled
-          ? 'py-2 bg-white/98 dark:bg-black/98 backdrop-blur-xl border-b border-stone-200 dark:border-stone-800 shadow-md shadow-black/5 dark:shadow-black/40'
-          : 'py-2.5 sm:py-3 bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800/80'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-8 flex items-center justify-between gap-1.5 sm:gap-4">
-        {/* Brand Monogram */}
-        <a 
-          href="#" 
-          className="no-underline shrink-0 flex items-center" 
-          onClick={() => sound.playHover()}
-          title="Beranda Ilham Fazril"
+    <header className="sticky top-0 z-40 w-full bg-[#f8fafc]/88 dark:bg-[#09090b]/88 backdrop-blur-lg border-b border-slate-200/85 dark:border-slate-800/85">
+      <div className="mx-auto flex h-[72px] max-w-[1080px] items-center justify-between px-6">
+        {/* Left Brand */}
+        <motion.a
+          href="#home"
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.96 }}
+          transition={{ type: 'spring', stiffness: 450, damping: 28 }}
+          className="inline-flex items-center gap-2.5 font-display text-[19px] font-bold tracking-tight text-[#111827] dark:text-slate-50"
+          aria-label="Ilham Fazril, kembali ke beranda"
         >
-          <BrandLogo size="md" />
-        </a>
+          <span className="grid h-9 w-9 place-items-center rounded-[11px] bg-[#111827] text-white dark:bg-slate-100 dark:text-[#09090b] text-[15px] tracking-tighter">
+            {PORTFOLIO_PROFILE.monogram}.
+          </span>
+          <span>
+            {PORTFOLIO_PROFILE.brandPrefix}
+            <span className="text-[#2563eb] dark:text-blue-400">
+              {PORTFOLIO_PROFILE.brandSuffix}
+            </span>
+          </span>
+        </motion.a>
 
-        {/* Desktop Navigation Links */}
-        <div className="hidden xl:flex items-center gap-1 bg-stone-100 dark:bg-stone-900/90 p-1 rounded-full border border-stone-200 dark:border-stone-800 backdrop-blur-md shadow-xs">
-          {navLinks.map(link => (
-            <button
-              key={link.href}
-              id={`nav-link-${link.label.toLowerCase()}`}
-              onClick={() => handleNavClick(link.href)}
-              className="px-3.5 py-1.5 text-xs lg:text-sm font-bold text-stone-900 hover:text-cyan-600 dark:text-stone-100 dark:hover:text-cyan-300 rounded-full transition-all duration-200 hover:bg-cyan-500/15 dark:hover:bg-stone-800 cursor-pointer whitespace-nowrap"
+        {/* Desktop Nav */}
+        <nav
+          aria-label="Navigasi utama"
+          className="hidden md:flex items-center gap-7"
+        >
+          {NAV_ITEMS.map((item) => (
+            <motion.a
+              key={item.href}
+              href={item.href}
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 450, damping: 28 }}
+              className="rounded-lg px-2 py-1 text-[13px] font-semibold text-[#475569] dark:text-slate-400 transition-colors hover:bg-slate-200/60 hover:text-[#2563eb] active:bg-slate-200 dark:hover:bg-slate-800/70 dark:hover:text-blue-400 dark:active:bg-slate-800"
             >
-              {link.label}
-            </button>
+              {item.label}
+            </motion.a>
           ))}
-        </div>
 
-        {/* Action Controls & Developer Gateway */}
-        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-          {/* Sound Toggle */}
-          <button
-            id="sound-toggle-btn"
-            onClick={toggleSound}
-            aria-label="Toggle Sound Effects"
-            className="p-1.5 sm:p-2.5 rounded-xl border border-stone-300 dark:border-stone-800 text-stone-800 dark:text-stone-200 hover:text-cyan-600 dark:hover:text-cyan-300 hover:border-cyan-500/50 bg-stone-100 dark:bg-stone-900 transition-all cursor-pointer shadow-xs"
-            title={soundEnabled ? 'Suara Aktif (Web Audio)' : 'Suara Dimatikan'}
+          <motion.a
+            href="#contact"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ type: 'spring', stiffness: 450, damping: 25 }}
+            className="inline-flex items-center gap-1 rounded-[10px] bg-[#111827] px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#334155] active:bg-slate-600 dark:bg-blue-600 dark:hover:bg-blue-500 dark:active:bg-blue-700"
           >
-            {soundEnabled ? <Volume2 size={15} className="text-cyan-500" /> : <VolumeX size={15} />}
-          </button>
+            <span>Hubungi Saya</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </motion.a>
 
-          {/* Theme Toggle */}
-          <button
-            id="theme-toggle-btn"
-            onClick={toggleTheme}
-            aria-label="Toggle Theme"
-            className="p-1.5 sm:p-2.5 rounded-xl border border-stone-300 dark:border-stone-800 text-stone-800 dark:text-stone-200 hover:text-cyan-600 dark:hover:text-cyan-300 hover:border-cyan-500/50 bg-stone-100 dark:bg-stone-900 transition-all cursor-pointer group shadow-xs"
-            title={theme === 'dark' ? 'Mode Gelap (Pure Black)' : 'Mode Terang (Pure White)'}
+          <motion.button
+            type="button"
+            onClick={onToggleTheme}
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.92, rotate: 12 }}
+            transition={{ type: 'spring', stiffness: 450, damping: 22 }}
+            aria-label={
+              theme === 'dark' ? 'Ubah ke Mode Terang' : 'Ubah ke Mode Gelap'
+            }
+            className="grid h-9 w-9 place-items-center rounded-[10px] border border-[#e2e8f0] dark:border-slate-800 bg-white dark:bg-slate-900 text-[#111827] dark:text-slate-200 transition-colors hover:bg-slate-100 hover:border-slate-300 hover:text-[#2563eb] active:bg-slate-200 dark:hover:bg-slate-800 dark:hover:border-slate-700 dark:hover:text-blue-400 dark:active:bg-slate-700 cursor-pointer"
           >
             {theme === 'dark' ? (
-              <Sun size={15} className="text-cyan-300 transition-transform group-hover:rotate-45" />
+              <Sun className="h-4 w-4" />
             ) : (
-              <Moon size={15} className="text-cyan-600 transition-transform group-hover:-rotate-12" />
+              <Moon className="h-4 w-4" />
             )}
-          </button>
+          </motion.button>
+        </nav>
 
-          {/* Developer Mode Entry Button */}
-          <button
-            id="dev-mode-btn"
-            onClick={handleDevPortalClick}
-            className={`relative group overflow-hidden px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 shadow-md cursor-pointer flex items-center gap-1 sm:gap-2 border shrink-0 ${
-              auth.isAuthenticated
-                ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500 hover:text-black'
-                : 'border-cyan-500/60 bg-cyan-500/15 hover:bg-cyan-500 hover:text-black text-cyan-800 dark:text-cyan-300'
-            }`}
+        {/* Mobile Controls */}
+        <div className="flex md:hidden items-center gap-2">
+          <motion.button
+            type="button"
+            onClick={onToggleTheme}
+            whileTap={{ scale: 0.92, rotate: 12 }}
+            transition={{ type: 'spring', stiffness: 450, damping: 22 }}
+            aria-label={
+              theme === 'dark' ? 'Ubah ke Mode Terang' : 'Ubah ke Mode Gelap'
+            }
+            className="grid h-10 w-10 place-items-center rounded-xl border border-[#e2e8f0] dark:border-slate-800 bg-white dark:bg-slate-900 text-[#111827] dark:text-slate-200 active:bg-slate-200 dark:active:bg-slate-800 cursor-pointer"
           >
-            {auth.isAuthenticated ? (
-              <>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                <span className="font-mono-tech whitespace-nowrap text-[11px] sm:text-xs">DEV HUB</span>
-                <ShieldCheck size={13} className="shrink-0" />
-              </>
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4" />
             ) : (
-              <>
-                <Radio size={13} className="text-cyan-500 shrink-0" />
-                <span className="font-mono-tech whitespace-nowrap text-[10px] sm:text-xs font-bold">KUNCI DEV</span>
-              </>
+              <Moon className="h-4 w-4" />
             )}
-          </button>
+          </motion.button>
 
-          {/* Mobile & Tablet Hamburger Toggle */}
-          <button
-            id="mobile-menu-toggle-btn"
-            onClick={() => {
-              sound.playClick();
-              setMobileMenuOpen(!mobileMenuOpen);
-            }}
-            aria-label="Buka Menu Navigasi"
-            className="xl:hidden p-1.5 sm:p-2 rounded-xl border border-stone-300 dark:border-stone-800 text-stone-900 dark:text-stone-100 hover:text-cyan-500 bg-stone-100 dark:bg-stone-900 cursor-pointer shrink-0"
+          <motion.button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            whileTap={{ scale: 0.92 }}
+            transition={{ type: 'spring', stiffness: 450, damping: 24 }}
+            aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
+            className="grid h-10 w-10 place-items-center rounded-xl border border-[#e2e8f0] dark:border-slate-800 bg-white dark:bg-slate-900 text-[#111827] dark:text-slate-200 active:bg-slate-200 dark:active:bg-slate-800 cursor-pointer"
           >
-            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
+            {mobileMenuOpen ? (
+              <X className="h-4 w-4" />
+            ) : (
+              <Menu className="h-4 w-4" />
+            )}
+          </motion.button>
         </div>
       </div>
 
-      {/* Mobile & Tablet Menu Dropdown */}
+      {/* Mobile Dropdown */}
       {mobileMenuOpen && (
-        <div className="xl:hidden border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950 px-3 sm:px-6 py-3 space-y-2 animate-in slide-in-from-top-2 shadow-2xl">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-            {navLinks.map(link => (
-              <button
-                key={link.href}
-                onClick={() => handleNavClick(link.href)}
-                className="w-full text-left px-3.5 py-2.5 text-sm font-bold text-stone-900 hover:text-cyan-600 dark:text-stone-100 dark:hover:text-cyan-300 rounded-xl hover:bg-cyan-500/10 dark:hover:bg-stone-900 transition-colors cursor-pointer flex items-center justify-between"
+        <div className="md:hidden border-t border-[#e2e8f0] dark:border-slate-800 bg-[#f8fafc] dark:bg-[#09090b] px-5 pb-5 pt-3">
+          <nav className="flex flex-col gap-1" aria-label="Navigasi seluler">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2.5 text-sm font-semibold text-[#475569] dark:text-slate-300 transition-colors hover:bg-slate-200/70 hover:text-[#2563eb] active:bg-slate-200 dark:hover:bg-slate-800 dark:hover:text-blue-400"
               >
-                <span>{link.label}</span>
-                <span className="text-cyan-500 text-xs font-mono-tech">→</span>
-              </button>
+                {item.label}
+              </a>
             ))}
-          </div>
-          
-          <div className="pt-2.5 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between gap-2">
-            <span className="text-[11px] sm:text-xs font-mono-tech text-stone-700 dark:text-stone-300 font-semibold">
-              Gateway Developer 13.56 MHz
-            </span>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleDevPortalClick();
-              }}
-              className="px-3.5 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black text-xs font-mono-tech font-bold cursor-pointer transition-all shadow-sm"
+            <motion.a
+              href="#contact"
+              whileTap={{ scale: 0.97 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-[10px] bg-[#111827] dark:bg-blue-600 px-4 py-3 text-sm font-semibold text-white active:opacity-85"
             >
-              {auth.isAuthenticated ? 'Buka Dev Hub' : 'Login Developer'}
-            </button>
-          </div>
+              <span>Hubungi Saya</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </motion.a>
+          </nav>
         </div>
       )}
-    </nav>
+    </header>
   );
 };

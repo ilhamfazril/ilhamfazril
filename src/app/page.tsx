@@ -2,15 +2,13 @@
 
 import dynamic from 'next/dynamic';
 
-const App = dynamic(() => import('../App'), {
+const PortfolioApp = dynamic(() => import('../App'), {
   ssr: false,
   loading: () => (
-    <div className="fixed inset-0 bg-black flex items-center justify-center">
-      <div className="w-8 h-8 rounded-full border-2 border-cyan-500 border-t-transparent animate-spin" />
-    </div>
+    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#09090b]" />
   ),
 });
 
-export default function Page() {
-  return <App />;
+export default function HomePage() {
+  return <PortfolioApp />;
 }

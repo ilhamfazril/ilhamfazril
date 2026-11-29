@@ -1,111 +1,84 @@
 'use client';
 
-import React from 'react';
-import { PortfolioProvider, usePortfolio } from './context/PortfolioContext';
-import { DeveloperActiveToolbar } from './components/public/DeveloperActiveToolbar';
+import React, { useEffect, useState } from 'react';
+import { SimpleEditorialIntro } from './components/intro/SimpleEditorialIntro';
 import { Navbar } from './components/public/Navbar';
 import { HeroSection } from './components/public/HeroSection';
-import { QuickGuideSection } from './components/public/QuickGuideSection';
-import { AboutSection } from './components/public/AboutSection';
+import { SkillsSection } from './components/public/SkillsSection';
 import { EducationSection } from './components/public/EducationSection';
-import { ProjectsSection } from './components/public/ProjectsSection';
-import { SkillsMatrixSection } from './components/public/SkillsMatrixSection';
 import { ContactSection } from './components/public/ContactSection';
 import { Footer } from './components/public/Footer';
-import { AdminDashboard } from './components/admin/AdminDashboard';
-import { AuthModal } from './components/auth/AuthModal';
-import { ModernWebsiteIntro } from './components/intro/ModernWebsiteIntro';
-import { NfcLoginIntro } from './components/intro/NfcLoginIntro';
-import { AuthSuccessModal } from './components/auth/AuthSuccessModal';
-import { LogoutConfirmModal } from './components/auth/LogoutConfirmModal';
 
-const PortfolioApp: React.FC = () => {
-  const { viewMode, theme, showWebsiteIntro, showNfcLoginIntro } = usePortfolio();
+const THEME_STORAGE_KEY = 'ilham_theme_mode_v2';
+const INTRO_SESSION_KEY = 'ilham_editorial_intro_seen';
 
-  // Disable browser automatic scroll restoration on load/refresh
-  React.useEffect(() => {
+export function App() {
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [showIntro, setShowIntro] = useState<boolean>(false);
+  const [ready, setReady] = useState<boolean>(false);
+
+  useEffect(() => {
     try {
-      if ('scrollRestoration' in window.history) {
-        window.history.scrollRestoration = 'manual';
+      const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+      const initialTheme: 'light' | 'dark' =
+        savedTheme === 'dark' ? 'dark' : 'light';
+      setTheme(initialTheme);
+      document.documentElement.classList.toggle('dark', initialTheme === 'dark');
+
+      const alreadySeenIntro =
+        window.sessionStorage.getItem(INTRO_SESSION_KEY) === '1';
+      if (!alreadySeenIntro) {
+        setShowIntro(true);
       }
-      window.scrollTo(0, 0);
-      if (document.documentElement) document.documentElement.scrollTop = 0;
-      if (document.body) document.body.scrollTop = 0;
-    } catch {}
+    } catch {
+      document.documentElement.classList.remove('dark');
+    } finally {
+      setReady(true);
+    }
   }, []);
 
-  // Guarantee that when intro animation completes, the website strictly starts from the very top
-  React.useEffect(() => {
-    if (!showWebsiteIntro && !showNfcLoginIntro) {
-      const pinToTop = () => {
-        try {
-          window.scrollTo(0, 0);
-          if (document.documentElement) document.documentElement.scrollTop = 0;
-          if (document.body) document.body.scrollTop = 0;
-        } catch {}
-      };
+  const handleToggleTheme = () => {
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      document.documentElement.classList.toggle('dark', next === 'dark');
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
 
-      pinToTop();
-      requestAnimationFrame(pinToTop);
-      const t1 = setTimeout(pinToTop, 50);
-      const t2 = setTimeout(pinToTop, 150);
-      const t3 = setTimeout(pinToTop, 350);
-
-      return () => {
-        clearTimeout(t1);
-        clearTimeout(t2);
-        clearTimeout(t3);
-      };
+  const handleIntroComplete = () => {
+    try {
+      window.sessionStorage.setItem(INTRO_SESSION_KEY, '1');
+    } catch {
+      // Ignore storage errors
     }
-  }, [showWebsiteIntro, showNfcLoginIntro]);
+    setShowIntro(false);
+  };
+
+  if (!ready) {
+    return <div className="min-h-screen bg-[#f8fafc] dark:bg-[#09090b]" />;
+  }
 
   return (
-    <div className={`min-h-screen w-full max-w-full overflow-x-hidden transition-colors duration-500 ${
-      theme === 'dark' ? 'obsidian-bg-dark text-white' : 'marble-bg-light text-black'
-    }`}>
-      {viewMode === 'admin' ? (
-        <AdminDashboard />
-      ) : (
-        <div className="flex flex-col min-h-screen w-full max-w-full overflow-x-hidden">
-          <header id="site-master-header" className="sticky top-0 z-50 w-full flex flex-col shadow-xs">
-            <DeveloperActiveToolbar />
-            <Navbar />
-          </header>
-          <main className="flex-1 w-full max-w-full overflow-x-hidden">
-            <HeroSection />
-            <QuickGuideSection />
-            <AboutSection />
-            <EducationSection />
-            <ProjectsSection />
-            <SkillsMatrixSection />
-            <ContactSection />
-          </main>
-          <Footer />
-        </div>
-      )}
+    <div className="min-h-screen bg-[#f8fafc] text-[#111827] dark:bg-[#09090b] dark:text-slate-100 transition-colors duration-300">
+      {showIntro && <SimpleEditorialIntro onComplete={handleIntroComplete} />}
 
-      {/* 1. Modern Website Entrance Intro Animation */}
-      <ModernWebsiteIntro />
+      <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
 
-      {/* 2. Specialized 13.56 MHz NFC Smart Card Login Intro Animation */}
-      <NfcLoginIntro />
+      <main>
+        <HeroSection theme={theme} />
+        <SkillsSection />
+        <EducationSection />
+        <ContactSection />
+      </main>
 
-      {/* 3. Global Developer Auth Gateway Modal */}
-      <AuthModal />
-
-      {/* 4. Modern Success Pop-up when logging in via Credentials or QR */}
-      <AuthSuccessModal />
-
-      {/* 5. Modern Logout Confirmation Pop-up */}
-      <LogoutConfirmModal />
+      <Footer />
     </div>
   );
-};
-
-export default function App() {
-  return (
-    <PortfolioProvider>
-      <PortfolioApp />
-    </PortfolioProvider>
-  );
 }
+
+export default App;

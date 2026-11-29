@@ -2,15 +2,19 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-black text-stone-100 flex flex-col items-center justify-center p-6 text-center">
-      <h1 className="text-6xl font-bold text-cyan-400 mb-4 font-mono">404</h1>
-      <h2 className="text-xl font-semibold mb-2">Halaman Tidak Ditemukan</h2>
-      <p className="text-stone-400 mb-6 text-sm max-w-sm">
+    <div className="min-h-screen bg-[#f8fafc] text-[#111827] dark:bg-[#09090b] dark:text-slate-100 flex flex-col items-center justify-center p-6 text-center">
+      <p className="font-mono-tabular text-xs font-bold uppercase tracking-[2px] text-[#2563eb] dark:text-blue-400">
+        Error 404
+      </p>
+      <h1 className="mt-3 font-display text-3xl font-bold tracking-tight">
+        Halaman Tidak Ditemukan
+      </h1>
+      <p className="mt-3 text-[#64748b] dark:text-slate-400 mb-8 text-sm max-w-sm leading-relaxed">
         Halaman yang Anda cari tidak tersedia atau telah dipindahkan.
       </p>
       <Link
         href="/"
-        className="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-black font-semibold rounded-xl text-sm transition-colors shadow-lg shadow-cyan-500/20"
+        className="rounded-[11px] px-6 py-3 bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold text-sm transition-colors"
       >
         Kembali ke Beranda
       </Link>

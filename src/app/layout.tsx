@@ -4,30 +4,25 @@ import '../index.css';
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0a0a0a',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
+    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
+  ],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ilhamfazril.my.id'),
-  title: 'Ilham Fazril | Website Portofolio & Web Developer',
+  title: 'Ilham Fazril — Web Developer & Software Engineer',
   description:
-    'Website Portofolio resmi Ilham Fazril - Web Developer dan UI/UX Designer alumni SMK Pusdikhubad Cimahi. Proyek web modern, Next.js, React, TypeScript, dan arsitektur NFC Smart Card.',
+    'Portofolio resmi Ilham Fazril — Web Developer, Web Programmer, dan Software Engineer dari Cimahi, Jawa Barat.',
   keywords: [
-    'Ilham',
     'Ilham Fazril',
-    'Website Ilham',
-    'Website Ilham Fazril',
-    'Ilham Developer',
-    'Ilham Web Developer',
-    'Ilham Fazril Cimahi',
-    'Portofolio Ilham Fazril',
-    'ilhamfazril.my.id',
+    'Web Developer',
+    'Web Programming',
+    'Software Engineer',
     'Web Developer Cimahi',
-    'Web Developer Bandung',
-    'UI UX Designer Bandung',
     'SMK Pusdikhubad Cimahi',
-    'SMK Pusdikhub',
-    'NFC Smart Card',
+    'ilhamfazril.my.id',
   ],
   authors: [{ name: 'Ilham Fazril', url: 'https://ilhamfazril.my.id' }],
   creator: 'Ilham Fazril',
@@ -35,13 +30,6 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
   },
   alternates: {
     canonical: 'https://ilhamfazril.my.id/',
@@ -49,22 +37,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://ilhamfazril.my.id/',
-    title: 'Ilham Fazril | Website Portofolio & Web Developer',
+    title: 'Ilham Fazril — Web Developer & Software Engineer',
     description:
-      'Website Portofolio resmi Ilham Fazril - Web Developer dan UI/UX Designer alumni SMK Pusdikhubad Cimahi. Proyek web modern, Next.js, React, TypeScript, dan arsitektur NFC Smart Card.',
-    siteName: 'Ilham Fazril',
+      'Portofolio resmi Ilham Fazril — Web Developer, Web Programmer, dan Software Engineer dari Cimahi, Jawa Barat.',
+    siteName: 'ilham.dev',
     locale: 'id_ID',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ilham Fazril | Website Portofolio & Web Developer',
+    title: 'Ilham Fazril — Web Developer & Software Engineer',
     description:
-      'Website Portofolio resmi Ilham Fazril - Web Developer dan UI/UX Designer alumni SMK Pusdikhubad Cimahi.',
-  },
-  verification: {
-    google:
-      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
-      'JIuRwhZ93Nhidw3RA2ROMOUkwet_tqwqbvXQKh98msk',
+      'Portofolio resmi Ilham Fazril — Web Developer, Web Programmer, dan Software Engineer.',
   },
 };
 
@@ -75,19 +58,11 @@ const jsonLd = {
       '@type': 'Person',
       '@id': 'https://ilhamfazril.my.id/#person',
       name: 'Ilham Fazril',
-      alternateName: [
-        'Ilham',
-        'Ilham Developer',
-        'Website Ilham',
-        'Website Ilham Fazril',
-      ],
-      jobTitle: 'Web Developer & UI/UX Specialist',
+      jobTitle: 'Web Developer & Software Engineer',
       url: 'https://ilhamfazril.my.id/',
-      email: 'ilhamfazril042@gmail.com',
       alumniOf: {
         '@type': 'EducationalOrganization',
         name: 'SMK Pusdikhubad Cimahi',
-        alternateName: 'SMK Pusdikhub Cimahi',
       },
       address: {
         '@type': 'PostalAddress',
@@ -97,39 +72,25 @@ const jsonLd = {
       },
       knowsAbout: [
         'Web Development',
+        'Web Programming',
+        'Software Engineering',
         'Next.js',
         'React',
         'TypeScript',
-        'UI/UX Design',
-        'Tailwind CSS',
-        'NFC Smart Card Architecture',
+        'PHP',
+        'SQL Databases',
+        'Web NFC',
       ],
     },
     {
       '@type': 'WebSite',
       '@id': 'https://ilhamfazril.my.id/#website',
       url: 'https://ilhamfazril.my.id/',
-      name: 'Ilham Fazril - Website & Portfolio Developer',
-      alternateName: [
-        'Website Ilham',
-        'Website Ilham Fazril',
-        'Portofolio Ilham Fazril',
-        'Ilham Developer',
-      ],
-      description: 'Website resmi dan portofolio profesional Ilham Fazril, Web Developer & UI/UX Specialist.',
+      name: 'Ilham Fazril — Web Developer & Software Engineer',
       publisher: {
         '@id': 'https://ilhamfazril.my.id/#person',
       },
       inLanguage: 'id-ID',
-    },
-    {
-      '@type': 'ProfilePage',
-      '@id': 'https://ilhamfazril.my.id/#profilepage',
-      url: 'https://ilhamfazril.my.id/',
-      name: 'Profil Ilham Fazril',
-      mainEntity: {
-        '@id': 'https://ilhamfazril.my.id/#person',
-      },
     },
   ],
 };
@@ -140,10 +101,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className="dark" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <head />
-      <body 
-        className="bg-black text-stone-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200 min-h-screen"
+      <body
+        className="bg-[#f8fafc] text-[#111827] dark:bg-[#09090b] dark:text-slate-100 antialiased selection:bg-[#2563eb] selection:text-white min-h-screen transition-colors duration-300"
         suppressHydrationWarning
       >
         <script
