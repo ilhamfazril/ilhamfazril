@@ -5,6 +5,7 @@ import { SimpleEditorialIntro } from './components/intro/SimpleEditorialIntro';
 import { Navbar } from './components/public/Navbar';
 import { HeroSection } from './components/public/HeroSection';
 import { SkillsSection } from './components/public/SkillsSection';
+import { ProjectsSection } from './components/public/ProjectsSection';
 import { EducationSection } from './components/public/EducationSection';
 import { ContactSection } from './components/public/ContactSection';
 import { Footer } from './components/public/Footer';
@@ -62,9 +63,10 @@ export function App() {
 
       <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
 
-      <main>
+      <main className="pt-[72px]">
         <HeroSection theme={theme} />
         <SkillsSection />
+        <ProjectsSection />
         <EducationSection />
         <ContactSection />
       </main>

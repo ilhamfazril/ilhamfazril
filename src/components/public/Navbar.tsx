@@ -13,6 +13,7 @@ interface NavbarProps {
 const NAV_ITEMS = [
   { label: 'Beranda', href: '#home' },
   { label: 'Keahlian', href: '#skills' },
+  { label: 'Proyek Saya', href: '#projects' },
   { label: 'Pendidikan', href: '#education' },
 ];
 
@@ -31,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#f8fafc]/90 dark:bg-[#09090b]/90 backdrop-blur-lg border-b border-slate-200/85 dark:border-slate-800/85">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full bg-[#f8fafc]/92 dark:bg-[#09090b]/92 backdrop-blur-lg border-b border-slate-200/85 dark:border-slate-800/85">
       <div className="mx-auto flex h-[72px] max-w-[1080px] items-center justify-between px-6">
         {/* Left Brand */}
         <motion.a
@@ -57,7 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
         {/* Desktop Nav */}
         <nav
           aria-label="Navigasi utama"
-          className="hidden md:flex items-center gap-7"
+          className="hidden md:flex items-center gap-6"
         >
           {NAV_ITEMS.map((item) => (
             <motion.a
@@ -139,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
         </div>
       </div>
 
-      {/* Mobile Dropdown (absolute so header height stays constant at 72px) */}
+      {/* Mobile Dropdown */}
       {mobileMenuOpen && (
         <div className="md:hidden absolute top-[72px] left-0 right-0 border-b border-[#e2e8f0] dark:border-slate-800 bg-[#f8fafc]/98 dark:bg-[#09090b]/98 backdrop-blur-lg px-5 pb-5 pt-3 shadow-lg shadow-slate-900/5 dark:shadow-black/40">
           <nav className="flex flex-col gap-1" aria-label="Navigasi seluler">

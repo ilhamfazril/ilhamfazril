@@ -8,6 +8,21 @@ export interface EducationEntry {
   description: string;
 }
 
+export interface ProjectItem {
+  id: string;
+  index: string;
+  title: string;
+  category: string;
+  description: string;
+  imageSrc: string;
+  imageAlt: string;
+  imageStageClass: string;
+  techStack: string[];
+  status: string;
+  isPrivate?: boolean;
+  liveUrl?: string;
+}
+
 export type SkillCategory =
   | 'Semua'
   | 'Bahasa'
@@ -285,7 +300,7 @@ export const EDUCATION_HISTORY: EducationEntry[] = [
     location: 'Cigugur Tengah, Cimahi',
     period: 'Pendidikan Dasar',
     description:
-      'Membangun dasar literasi, penalaran berhitung, kemandirian belajar, serta ketertarikan awal pada perangkat elektronik dan teknologi digital.',
+      'Membangun dasar literasi, penalaran berhitung, kedisiplinan belajar, serta keaktifan dalam kegiatan akademik dan pengembangan diri di tingkat dasar.',
   },
   {
     id: 'edu-4',
@@ -295,7 +310,7 @@ export const EDUCATION_HISTORY: EducationEntry[] = [
     location: 'Cimahi, Jawa Barat',
     period: 'Pendidikan Menengah',
     description:
-      'Memperkuat fondasi logika matematika, sains terapan, kerja sama tim, serta awal eksplorasi aktif dalam pemrograman web dan teknologi komputer.',
+      'Memperkuat kemampuan logika matematika, pemahaman sains terapan, komunikasi organisasi, serta kebiasaan berpikir terstruktur dalam menyelesaikan masalah.',
   },
   {
     id: 'edu-5',
@@ -315,6 +330,38 @@ export const EDUCATION_HISTORY: EducationEntry[] = [
     location: 'Jawa Barat',
     period: 'Pengalaman Industri',
     description:
-      'Terlibat langsung dalam pengelolaan sistem informasi data terpadu kesejahteraan sosial bidang Pemberdayaan Sosial, verifikasi data digital, serta pemeliharaan infrastruktur jaringan dan layanan teknologi informasi instansi.',
+      'Mendukung operasional administrasi bidang Pemberdayaan Sosial (Dayasos) melalui penyusunan notulensi rapat, pengorganisasian dan digitalisasi arsip (konversi dokumen fisik ke digital serta perapihan berkas PDF, Excel, dan dokumen perkantoran), penyortiran laporan instansi, serta merancang dan membangun project Website PSKS.',
+  },
+];
+
+export const PROJECTS_LIST: ProjectItem[] = [
+  {
+    id: 'project-psks',
+    index: '01',
+    title: 'Website PSKS Jabar',
+    category: 'Web Internal · Dayasos',
+    description:
+      'Sistem informasi berbasis web yang dirancang dan dibangun saat PKL untuk pengelolaan data Potensi dan Sumber Kesejahteraan Sosial (PSKS) pada bidang Pemberdayaan Sosial Dinas Sosial Provinsi Jawa Barat.',
+    imageSrc: '/assets/aistudio/1793173721461_1d3e6a4f.jpg',
+    imageAlt: 'Logo PSKS — Potensi dan Sumber Kesejahteraan Sosial Jawa Barat',
+    imageStageClass: 'bg-white p-4 sm:p-5',
+    techStack: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL'],
+    status: 'Internal Instansi (Privat)',
+    isPrivate: true,
+  },
+  {
+    id: 'project-ilhamgpt',
+    index: '02',
+    title: 'IlhamGPT',
+    category: 'AI Web Application',
+    description:
+      'Aplikasi web asisten percakapan berbasis kecerdasan buatan dengan antarmuka responsif yang dirancang untuk membantu tanya jawab, penulisan kode, serta produktivitas harian secara real-time.',
+    imageSrc: '/assets/aistudio/1796366778054_9c006186.jpg',
+    imageAlt: 'IlhamGPT — AI Assistant Web Application',
+    imageStageClass: 'bg-[#070b14] p-2 sm:p-3',
+    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    status: 'Live Production',
+    isPrivate: false,
+    liveUrl: 'https://ilham-gpt.vercel.app/',
   },
 ];
