@@ -1,0 +1,30 @@
+# Ilham Fazril
+
+> Ilham Fazril adalah Web Developer dan Software Engineer asal Cimahi, Jawa Barat, Indonesia. Website resmi: https://www.ilhamfazril.my.id/
+
+## Ringkasan Profil
+- **Nama Lengkap:** Ilham Fazril
+- **Alias / Brand:** ilham.dev
+- **Profesi:** Web Developer, Web Programmer, Software Engineer
+- **Lokasi:** Cimahi, Jawa Barat, Indonesia
+- **Website Resmi:** https://www.ilhamfazril.my.id/
+- **Instagram:** https://www.instagram.com/itzz.hamzzz?knvt=MWZqYzUwYng4ODUyMg==
+- **WhatsApp:** +62 896-0242-1065
+
+## Riwayat Pendidikan & Pengalaman
+1. PAUD Nusa Indah 19 (Cimahi, Jawa Barat)
+2. TK RA Nurul Huda (Cimahi, Jawa Barat)
+3. SDN Cigugur Tengah Mandiri 1 (Cigugur Tengah, Cimahi)
+4. SMPN 16 Cimahi (Cimahi, Jawa Barat)
+5. SMK Pusdikhubad Cimahi — Jurusan Rekayasa Perangkat Lunak (RPL)
+6. Praktik Kerja Lapangan (PKL) — Dinas Sosial Provinsi Jawa Barat (Bidang Pemberdayaan Sosial / Dayasos): penyusunan notulensi rapat, digitalisasi arsip (konversi dokumen fisik ke digital, perapihan PDF, Excel, dan dokumen perkantoran), penyortiran laporan instansi, serta membangun project Website PSKS Jabar.
+
+## Proyek Unggulan
+- **Website PSKS Jabar:** Sistem informasi berbasis web internal untuk Bidang Pemberdayaan Sosial Dinas Sosial Provinsi Jawa Barat dalam mengelola ribuan data PSKS lintas kabupaten/kota dengan format interaktif, grafik statistik, ekspor laporan, serta hak akses multi-peran (React, TypeScript, Tailwind CSS, Node.js, Supabase, Firebase).
+- **IlhamGPT:** Aplikasi web asisten percakapan berbasis kecerdasan buatan (https://ilham-gpt.vercel.app/) yang dibangun menggunakan Next.js, TypeScript, Tailwind CSS, PostgreSQL, Firebase Auth, Gemini API, dan Vercel.
+
+## Keahlian Teknis
+- **Bahasa Pemrograman:** HTML5, CSS3, JavaScript (ES6+), TypeScript, PHP, Python, C / C++
+- **Framework Web:** React, Next.js, Tailwind CSS, Node.js & Express, Laravel
+- **Database & API:** MySQL / MariaDB, PostgreSQL, Supabase, Firebase & Firestore, SQLite & REST API
+- **Teknologi Lainnya:** Web NFC & Smart Card (13.56 MHz / NDEF), Jaringan & MikroTik, Linux CLI, Git & GitHub, Docker & Vercel, VS Code & Figma

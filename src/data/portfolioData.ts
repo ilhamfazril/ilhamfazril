@@ -66,7 +66,7 @@ export const PORTFOLIO_PROFILE = {
   eyebrow: 'Selamat Datang di Portofolio',
   headlinePrefix: 'Ilham Fazril',
   headlineAccent: 'Web Developer.',
-  bio: 'Saya adalah Web Developer & Software Engineer dari Cimahi yang berfokus pada pengembangan aplikasi web modern, arsitektur kode yang terstruktur, manajemen basis data, serta integrasi teknologi NFC dan jaringan.',
+  bio: 'Ilham Fazril adalah Web Developer dan Software Engineer asal Cimahi, Jawa Barat. Berfokus pada pengembangan aplikasi web modern, arsitektur kode yang terstruktur, manajemen basis data, serta integrasi teknologi NFC dan jaringan.',
   location: 'Cimahi, Jawa Barat, Indonesia',
   photoSrc: '/assets/aistudio/1795012435733_3b2cfe7e.jpg',
   photoAlt: 'Potret Ilham Fazril — Web Developer & Software Engineer',

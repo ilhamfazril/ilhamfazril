@@ -13,7 +13,7 @@ export const viewport: Viewport = {
 const SITE_URL = 'https://www.ilhamfazril.my.id';
 const SITE_TITLE = 'Ilham Fazril — Web Developer & Software Engineer';
 const SITE_DESCRIPTION =
-  'Portofolio resmi Ilham Fazril, Web Developer & Software Engineer dari Cimahi. Jelajahi keahlian pemrograman web, riwayat pendidikan, dan kontak resmi.';
+  'Ilham Fazril adalah Web Developer & Software Engineer asal Cimahi, lulusan RPL SMK Pusdikhubad Cimahi, pengembang IlhamGPT dan sistem informasi web.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -90,18 +90,39 @@ const jsonLd = {
       '@type': 'Person',
       '@id': `${SITE_URL}/#person`,
       name: 'Ilham Fazril',
-      alternateName: ['ilham.dev', '@itzz.hamzzz'],
+      givenName: 'Ilham',
+      familyName: 'Fazril',
+      alternateName: ['ilham.dev', '@itzz.hamzzz', 'Ilham Fazril Cimahi'],
       jobTitle: 'Web Developer & Software Engineer',
+      hasOccupation: {
+        '@type': 'Occupation',
+        name: 'Web Developer & Software Engineer',
+        occupationLocation: {
+          '@type': 'City',
+          name: 'Cimahi, Jawa Barat, Indonesia',
+        },
+      },
       description: SITE_DESCRIPTION,
       url: `${SITE_URL}/`,
       image: `${SITE_URL}/assets/aistudio/1795012435733_3b2cfe7e.jpg`,
       sameAs: [
         'https://www.instagram.com/itzz.hamzzz?knvt=MWZqYzUwYng4ODUyMg==',
+        'https://ilham-gpt.vercel.app/',
       ],
-      alumniOf: {
-        '@type': 'EducationalOrganization',
-        name: 'SMK Pusdikhubad Cimahi',
-      },
+      alumniOf: [
+        {
+          '@type': 'EducationalOrganization',
+          name: 'SMK Pusdikhubad Cimahi',
+        },
+        {
+          '@type': 'EducationalOrganization',
+          name: 'SMPN 16 Cimahi',
+        },
+        {
+          '@type': 'EducationalOrganization',
+          name: 'SDN Cigugur Tengah Mandiri 1',
+        },
+      ],
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Cimahi',
@@ -112,21 +133,47 @@ const jsonLd = {
         'Web Development',
         'Web Programming',
         'Software Engineering',
+        'HTML5',
+        'CSS3',
+        'JavaScript',
         'TypeScript',
         'React',
         'Next.js',
+        'Tailwind CSS',
         'PHP',
         'Laravel',
+        'Node.js',
+        'Python',
         'MySQL',
         'PostgreSQL',
+        'Supabase',
+        'Firebase',
         'Web NFC',
+        'Git & GitHub',
       ],
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/#ilhamgpt`,
+      name: 'IlhamGPT',
+      url: 'https://ilham-gpt.vercel.app/',
+      applicationCategory: 'AI Web Application',
+      operatingSystem: 'Web Browser',
+      author: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      creator: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      description:
+        'Aplikasi web asisten percakapan berbasis AI yang dikembangkan oleh Ilham Fazril menggunakan Next.js, TypeScript, Tailwind CSS, PostgreSQL, Firebase Auth, dan Gemini API.',
     },
     {
       '@type': 'ProfilePage',
       '@id': `${SITE_URL}/#profilepage`,
       url: `${SITE_URL}/`,
       name: SITE_TITLE,
+      dateModified: '2026-12-12',
       mainEntity: {
         '@id': `${SITE_URL}/#person`,
       },
