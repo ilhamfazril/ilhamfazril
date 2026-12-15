@@ -108,6 +108,8 @@ const jsonLd = {
       sameAs: [
         'https://www.instagram.com/itzz.hamzzz?knvt=MWZqYzUwYng4ODUyMg==',
         'https://ilham-gpt.vercel.app/',
+        'https://ilhamboost.vercel.app',
+        'https://ilhamdirectory.my.id',
       ],
       alumniOf: [
         {
@@ -169,11 +171,43 @@ const jsonLd = {
         'Aplikasi web asisten percakapan berbasis AI yang dikembangkan oleh Ilham Fazril menggunakan Next.js, TypeScript, Tailwind CSS, PostgreSQL, Firebase Auth, dan Gemini API.',
     },
     {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/#ilhamboost`,
+      name: 'IlhamBoost',
+      url: 'https://ilhamboost.vercel.app',
+      applicationCategory: 'WebApplication',
+      operatingSystem: 'Web Browser',
+      author: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      creator: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      description:
+        'Portal resmi pendaftaran profil terkurasi agar identitas, karya, dan profesi tampil di pencarian Google melalui IlhamDirectory dan terhubung ke IlhamGPT, lengkap dengan sistem kunci akses serta panel moderasi admin.',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/#ilhamdirectory`,
+      name: 'IlhamDirectory',
+      url: 'https://ilhamdirectory.my.id',
+      applicationCategory: 'WebApplication',
+      operatingSystem: 'Web Browser',
+      author: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      creator: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      description:
+        'Direktori profil publik terkurasi untuk menemukan profil profesional, kreator, dan talenta digital di Indonesia yang ramah SEO dan menyediakan REST API publik terhubung real-time ke IlhamGPT.',
+    },
+    {
       '@type': 'ProfilePage',
       '@id': `${SITE_URL}/#profilepage`,
       url: `${SITE_URL}/`,
       name: SITE_TITLE,
-      dateModified: '2026-12-12',
+      dateModified: '2026-12-15',
       mainEntity: {
         '@id': `${SITE_URL}/#person`,
       },

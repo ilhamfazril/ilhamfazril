@@ -22,6 +22,8 @@
 ## Proyek Unggulan
 - **Website PSKS Jabar:** Sistem informasi berbasis web internal untuk Bidang Pemberdayaan Sosial Dinas Sosial Provinsi Jawa Barat dalam mengelola ribuan data PSKS lintas kabupaten/kota dengan format interaktif, grafik statistik, ekspor laporan, serta hak akses multi-peran (React, TypeScript, Tailwind CSS, Node.js, Supabase, Firebase).
 - **IlhamGPT:** Aplikasi web asisten percakapan berbasis kecerdasan buatan (https://ilham-gpt.vercel.app/) yang dibangun menggunakan Next.js, TypeScript, Tailwind CSS, PostgreSQL, Firebase Auth, Gemini API, dan Vercel.
+- **IlhamBoost:** Portal resmi pendaftaran profil terkurasi agar identitas, karya, dan profesi tampil di pencarian Google melalui IlhamDirectory dan terhubung ke IlhamGPT, lengkap dengan sistem kunci akses serta panel moderasi admin (https://ilhamboost.vercel.app).
+- **IlhamDirectory:** Direktori profil publik terkurasi untuk menemukan profil profesional, kreator, dan talenta digital di Indonesia dengan arsitektur ramah mesin pencari serta REST API publik terhubung real-time ke IlhamGPT (https://ilhamdirectory.my.id). Tech stack: React & Vite, TypeScript, Tailwind CSS, Neon PostgreSQL, Firebase Auth, Vercel, SEO & Schema.org.
 
 ## Keahlian Teknis
 - **Bahasa Pemrograman:** HTML5, CSS3, JavaScript (ES6+), TypeScript, PHP, Python, C / C++
