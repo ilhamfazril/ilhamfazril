@@ -110,6 +110,12 @@ const jsonLd = {
         'https://ilham-gpt.vercel.app/',
         'https://ilhamboost.vercel.app',
         'https://ilhamdirectory.my.id',
+        'https://ilhamgames.vercel.app',
+        'https://ilhamnasa.vercel.app',
+        'https://ilhammovie.vercel.app',
+        'https://ilhambooks.vercel.app',
+        'https://ilhamresep.vercel.app',
+        'https://ilhammuseum.vercel.app',
       ],
       alumniOf: [
         {
@@ -203,11 +209,107 @@ const jsonLd = {
         'Direktori profil publik terkurasi untuk menemukan profil profesional, kreator, dan talenta digital di Indonesia yang ramah SEO dan menyediakan REST API publik terhubung real-time ke IlhamGPT.',
     },
     {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/#ilhamgames`,
+      name: 'IlhamGames',
+      url: 'https://ilhamgames.vercel.app',
+      applicationCategory: 'GameApplication',
+      operatingSystem: 'Web Browser',
+      author: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      creator: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      description:
+        'Platform portal game berbasis web untuk menjelajahi dan memainkan berbagai koleksi game instan langsung dari browser.',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/#ilhamnasa`,
+      name: 'IlhamNASA',
+      url: 'https://ilhamnasa.vercel.app',
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web Browser',
+      author: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      creator: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      description:
+        'Aplikasi web edukasi dan eksplorasi antariksa dengan informasi astronomi, galeri foto luar angkasa harian, dan data benda langit.',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/#ilhammovie`,
+      name: 'IlhamMovie',
+      url: 'https://ilhammovie.vercel.app',
+      applicationCategory: 'EntertainmentApplication',
+      operatingSystem: 'Web Browser',
+      author: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      creator: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      description:
+        'Platform katalog film dan hiburan bergaya sinema modern dengan pencarian cepat, filter genre, dan detail sinopsis.',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/#ilhambooks`,
+      name: 'IlhamBooks',
+      url: 'https://ilhambooks.vercel.app',
+      applicationCategory: 'ReferenceApplication',
+      operatingSystem: 'Web Browser',
+      author: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      creator: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      description:
+        'Perpustakaan buku digital berbasis web untuk menemukan dan menelusuri katalog buku lintas genre dan penulis.',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/#ilhamresep`,
+      name: 'IlhamResep',
+      url: 'https://ilhamresep.vercel.app',
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Web Browser',
+      author: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      creator: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      description:
+        'Aplikasi web direktori resep masakan lengkap dengan daftar bahan, takaran, langkah memasak, dan filter kategori.',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/#ilhammuseum`,
+      name: 'IlhamMuseum',
+      url: 'https://ilhammuseum.vercel.app',
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web Browser',
+      author: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      creator: {
+        '@id': `${SITE_URL}/#person`,
+      },
+      description:
+        'Galeri dan arsip museum digital berbasis web untuk menjelajahi koleksi seni, sejarah, dan artefak budaya secara kuratorial.',
+    },
+    {
       '@type': 'ProfilePage',
       '@id': `${SITE_URL}/#profilepage`,
       url: `${SITE_URL}/`,
       name: SITE_TITLE,
-      dateModified: '2026-12-15',
+      dateModified: '2026-12-28',
       mainEntity: {
         '@id': `${SITE_URL}/#person`,
       },

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Lock } from 'lucide-react';
+import { ArrowUpRight, Layers, Lock } from 'lucide-react';
 import { PROJECTS_LIST } from '../../data/portfolioData';
 
 export const ProjectsSection: React.FC = () => {
@@ -43,7 +43,7 @@ export const ProjectsSection: React.FC = () => {
             Proyek web yang telah dibangun.
           </h2>
           <p className="text-[15px] text-[#64748b] dark:text-slate-400 max-w-[560px]">
-            Pilihan aplikasi web dan sistem informasi yang dikembangkan untuk kebutuhan instansi maupun eksplorasi teknologi kecerdasan buatan.
+            Pilihan aplikasi web, sistem informasi, dan platform digital interaktif yang dikembangkan untuk kebutuhan instansi maupun eksplorasi teknologi.
           </p>
         </div>
 
@@ -120,18 +120,22 @@ export const ProjectsSection: React.FC = () => {
                     <span className="inline-flex items-center gap-2 text-[11.5px] font-medium text-[#64748b] dark:text-slate-400">
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
-                          project.isPrivate ? 'bg-amber-500' : 'bg-emerald-500'
+                          project.isPrivate
+                            ? 'bg-amber-500'
+                            : project.liveUrl
+                              ? 'bg-emerald-500'
+                              : 'bg-blue-500'
                         }`}
                       />
                       <span>{project.status}</span>
                     </span>
 
-                    {project.isPrivate || !project.liveUrl ? (
+                    {project.isPrivate ? (
                       <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#64748b] dark:text-slate-400 select-none">
                         <Lock className="h-3.5 w-3.5" />
                         <span>Khusus Internal</span>
                       </span>
-                    ) : (
+                    ) : project.liveUrl ? (
                       <motion.a
                         href={project.liveUrl}
                         target="_blank"
@@ -145,6 +149,11 @@ export const ProjectsSection: React.FC = () => {
                         <span>Kunjungi Proyek</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </motion.a>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#64748b] dark:text-slate-400 select-none">
+                        <Layers className="h-3.5 w-3.5" />
+                        <span>Showcase Portofolio</span>
+                      </span>
                     )}
                   </div>
                 </div>
