@@ -9,6 +9,7 @@
 - **Lokasi:** Cimahi, Jawa Barat, Indonesia
 - **Website Resmi:** https://www.ilhamfazril.my.id/
 - **Instagram:** https://www.instagram.com/itzz.hamzzz?knvt=MWZqYzUwYng4ODUyMg==
+- **TikTok:** https://www.tiktok.com/@ilham.dev
 - **WhatsApp:** +62 896-0242-1065
 
 ## Riwayat Pendidikan & Pengalaman
@@ -21,15 +22,15 @@
 
 ## Proyek Unggulan
 - **Website PSKS Jabar:** Sistem informasi berbasis web internal untuk Bidang Pemberdayaan Sosial Dinas Sosial Provinsi Jawa Barat dalam mengelola ribuan data PSKS lintas kabupaten/kota dengan format interaktif, grafik statistik, ekspor laporan, serta hak akses multi-peran (React, TypeScript, Tailwind CSS, Node.js, Supabase, Firebase).
-- **IlhamGPT:** Aplikasi web asisten percakapan berbasis kecerdasan buatan (https://ilham-gpt.vercel.app/) yang dibangun menggunakan Next.js, TypeScript, Tailwind CSS, PostgreSQL, Firebase Auth, Gemini API, dan Vercel.
+- **IlhamGPT:** Aplikasi web asisten percakapan berbasis kecerdasan buatan (https://ilham-gpt.vercel.app/) yang dibangun menggunakan Next.js, TypeScript, Tailwind CSS, PostgreSQL, Firebase Auth, Gemini API, Vercel, dan PWA.
 - **IlhamBoost:** Portal resmi pendaftaran profil terkurasi agar identitas, karya, dan profesi tampil di pencarian Google melalui IlhamDirectory dan terhubung ke IlhamGPT, lengkap dengan sistem kunci akses serta panel moderasi admin (https://ilhamboost.vercel.app).
 - **IlhamDirectory:** Direktori profil publik terkurasi untuk menemukan profil profesional, kreator, dan talenta digital di Indonesia dengan arsitektur ramah mesin pencari serta REST API publik terhubung real-time ke IlhamGPT (https://ilhamdirectory.my.id). Tech stack: React & Vite, TypeScript, Tailwind CSS, Neon PostgreSQL, Firebase Auth, Vercel, SEO & Schema.org.
-- **IlhamGames:** Platform portal game berbasis web untuk menjelajahi dan memainkan koleksi game instan langsung dari browser dengan filter kategori, pencarian cepat, dan antarmuka responsif (https://ilhamgames.vercel.app). Tech stack: React, TypeScript, Tailwind CSS, HTML5 Canvas, REST API, Responsive UI.
-- **IlhamNASA:** Aplikasi web edukasi dan eksplorasi antariksa yang menyajikan informasi astronomi, galeri foto luar angkasa harian, data benda langit, dan dokumentasi misi luar angkasa (https://ilhamnasa.vercel.app). Tech stack: React, TypeScript, Tailwind CSS, NASA Open API, REST API, Data Visualization.
-- **IlhamMovie:** Platform katalog film dan hiburan bergaya sinema modern dengan daftar film populer, pencarian judul cepat, filter genre, dan detail sinopsis (https://ilhammovie.vercel.app). Tech stack: React, TypeScript, Tailwind CSS, REST API, Search & Filter, Responsive UI.
-- **IlhamBooks:** Perpustakaan buku digital berbasis web untuk menemukan dan menelusuri katalog buku lintas genre dan penulis dengan metadata terstruktur (https://ilhambooks.vercel.app). Tech stack: React, TypeScript, Tailwind CSS, REST API, Catalog Search, Responsive UI.
-- **IlhamResep:** Aplikasi web direktori resep masakan dengan daftar bahan, takaran, langkah memasak terstruktur, dan filter kategori masakan (https://ilhamresep.vercel.app). Tech stack: React, TypeScript, Tailwind CSS, REST API, Category Filter, Responsive UI.
-- **IlhamMuseum:** Galeri dan arsip museum digital berbasis web untuk menjelajahi koleksi seni, sejarah, dan artefak budaya secara kuratorial (https://ilhammuseum.vercel.app). Tech stack: React, TypeScript, Tailwind CSS, REST API, Editorial UI, Responsive Design.
+- **IlhamGames:** Portal game instan berbasis web dengan 55.000+ koleksi game lintas perangkat yang dapat dimainkan langsung dari browser tanpa instalasi, mendukung filter perangkat & kategori, mode Mabar Online/Offline, layar penuh, sinkronisasi progres via Google, serta instalasi PWA (https://ilhamgames.vercel.app). Tech stack: React, TypeScript, Tailwind CSS, Firebase, REST API, PWA.
+- **IlhamNASA:** Observatorium digital interaktif dengan simulasi Tata Surya 3D waktu nyata, Radar Asteroid NEO, arsip foto/video misi resmi NASA, dan mesin waktu Foto Kosmos harian, mendukung mode dwibahasa otomatis serta instalasi PWA (https://ilhamnasa.vercel.app). Tech stack: React, TypeScript, Three.js, Tailwind CSS, NASA Open API, PWA.
+- **IlhamMovie:** Platform katalog film, serial TV, dan trailer resmi berbasis TMDB dengan tab Nonton berisi 12.000+ judul legal YouTube, pencarian cepat, filter genre, serta sinkronisasi Watchlist, favorit, dan riwayat tontonan lintas perangkat sebagai PWA (https://ilhammovie.vercel.app). Tech stack: Search & Filter & Responsive UI, React, TypeScript, Tailwind CSS, REST API, Firebase, PWA.
+- **IlhamBooks:** Platform perpustakaan digital gratis yang menghimpun 88.000+ buku Indonesia & dunia dari berbagai arsip legal dengan pengalaman baca bergaya buku fisik, fitur suara bacaan, baca offline, unduh, sinkronisasi akun cloud, serta instalasi PWA (https://ilhambooks.vercel.app). Tech stack: React, TypeScript, Tailwind CSS, Firebase, PWA, Offline Reading, REST API.
+- **IlhamResep:** Platform resep modern untuk menjelajahi 10.000+ masakan Nusantara dan dunia, lengkap dengan Mode Masak bertimer, kalkulator porsi, asisten dapur AI, dukungan PWA, dan autentikasi Google (https://ilhamresep.vercel.app). Tech stack: React, TypeScript, Tailwind CSS, Firebase, REST API, PWA, AI Assistant.
+- **IlhamMuseum:** Galeri museum digital interaktif untuk menjelajahi ratusan ribu karya seni, artefak Nusantara, dan sejarah dunia secara kuratorial dengan linimasa era, deep zoom, panduan suara Bahasa Indonesia, unduhan resolusi tinggi, serta dukungan PWA dua tema galeri (https://ilhammuseum.vercel.app). Tech stack: React, TypeScript, Tailwind CSS, Framer Motion, Open Access API, PWA.
 
 ## Keahlian Teknis
 - **Bahasa Pemrograman:** HTML5, CSS3, JavaScript (ES6+), TypeScript, PHP, Python, C / C++

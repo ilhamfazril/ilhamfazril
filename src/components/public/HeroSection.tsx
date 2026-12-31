@@ -12,11 +12,11 @@ const Portrait3DShowcase = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full aspect-square rounded-2xl border border-[#dbeafe] dark:border-slate-800 bg-[#eff6ff] dark:bg-slate-900 overflow-hidden">
+      <div className="w-full aspect-[4/5] rounded-2xl border border-[#dbeafe] dark:border-slate-800 bg-[#eff6ff] dark:bg-slate-900 overflow-hidden">
         <img
           src={PORTFOLIO_PROFILE.photoSrc}
           alt={PORTFOLIO_PROFILE.photoAlt}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-[50%_65%]"
         />
       </div>
     ),
@@ -142,7 +142,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme }) => {
                 transition={{ type: 'spring', stiffness: 450, damping: 26 }}
                 className="mt-6 flex items-center justify-between rounded-lg py-1 text-[13px] font-bold text-[#2563eb] dark:text-blue-400 transition-colors hover:text-[#1d4ed8] dark:hover:text-blue-300"
               >
-                <span>Hubungi via WhatsApp / IG</span>
+                <span>WhatsApp · Instagram · TikTok</span>
                 <ArrowUpRight className="h-4 w-4" />
               </motion.a>
             </div>

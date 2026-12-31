@@ -107,6 +107,7 @@ const jsonLd = {
       image: `${SITE_URL}/assets/aistudio/1795012435733_3b2cfe7e.jpg`,
       sameAs: [
         'https://www.instagram.com/itzz.hamzzz?knvt=MWZqYzUwYng4ODUyMg==',
+        'https://www.tiktok.com/@ilham.dev',
         'https://ilham-gpt.vercel.app/',
         'https://ilhamboost.vercel.app',
         'https://ilhamdirectory.my.id',
@@ -222,7 +223,7 @@ const jsonLd = {
         '@id': `${SITE_URL}/#person`,
       },
       description:
-        'Platform portal game berbasis web untuk menjelajahi dan memainkan berbagai koleksi game instan langsung dari browser.',
+        'Portal game instan berbasis web dengan 55.000+ koleksi game lintas perangkat yang dapat dimainkan langsung dari browser tanpa instalasi. Mendukung filter perangkat & kategori, mode Mabar Online/Offline, layar penuh, sinkronisasi progres via Google, serta instalasi PWA.',
     },
     {
       '@type': 'SoftwareApplication',
@@ -238,7 +239,7 @@ const jsonLd = {
         '@id': `${SITE_URL}/#person`,
       },
       description:
-        'Aplikasi web edukasi dan eksplorasi antariksa dengan informasi astronomi, galeri foto luar angkasa harian, dan data benda langit.',
+        'Observatorium digital interaktif dengan simulasi Tata Surya 3D waktu nyata, Radar Asteroid NEO, arsip foto/video misi resmi NASA, dan mesin waktu Foto Kosmos harian. Mendukung mode dwibahasa dengan terjemahan otomatis serta instalasi PWA.',
     },
     {
       '@type': 'SoftwareApplication',
@@ -254,7 +255,7 @@ const jsonLd = {
         '@id': `${SITE_URL}/#person`,
       },
       description:
-        'Platform katalog film dan hiburan bergaya sinema modern dengan pencarian cepat, filter genre, dan detail sinopsis.',
+        'Platform katalog film, serial TV, dan trailer resmi berbasis TMDB dengan tab Nonton berisi 12.000+ judul legal YouTube, fitur pencarian cepat, filter genre, serta sinkronisasi Watchlist, favorit, dan riwayat tontonan lintas perangkat sebagai PWA.',
     },
     {
       '@type': 'SoftwareApplication',
@@ -270,7 +271,7 @@ const jsonLd = {
         '@id': `${SITE_URL}/#person`,
       },
       description:
-        'Perpustakaan buku digital berbasis web untuk menemukan dan menelusuri katalog buku lintas genre dan penulis.',
+        'Platform perpustakaan digital gratis yang menghimpun 88.000+ buku Indonesia & dunia dari berbagai arsip legal. Dilengkapi pengalaman baca bergaya buku fisik, fitur suara bacaan, baca offline, fitur unduh, sinkronisasi akun cloud, serta dukungan instalasi aplikasi (PWA).',
     },
     {
       '@type': 'SoftwareApplication',
@@ -286,7 +287,7 @@ const jsonLd = {
         '@id': `${SITE_URL}/#person`,
       },
       description:
-        'Aplikasi web direktori resep masakan lengkap dengan daftar bahan, takaran, langkah memasak, dan filter kategori.',
+        'Platform resep modern untuk menjelajahi 10.000+ masakan Nusantara dan dunia, lengkap dengan Mode Masak bertimer, kalkulator porsi, asisten dapur AI, serta dukungan PWA dan autentikasi Google.',
     },
     {
       '@type': 'SoftwareApplication',
@@ -302,14 +303,14 @@ const jsonLd = {
         '@id': `${SITE_URL}/#person`,
       },
       description:
-        'Galeri dan arsip museum digital berbasis web untuk menjelajahi koleksi seni, sejarah, dan artefak budaya secara kuratorial.',
+        'Galeri museum digital interaktif untuk menjelajahi ratusan ribu karya seni, artefak Nusantara, dan sejarah dunia secara kuratorial. Dilengkapi linimasa era, fitur deep zoom, panduan suara Bahasa Indonesia, unduhan resolusi tinggi, serta dukungan aplikasi PWA dengan dua tema galeri.',
     },
     {
       '@type': 'ProfilePage',
       '@id': `${SITE_URL}/#profilepage`,
       url: `${SITE_URL}/`,
       name: SITE_TITLE,
-      dateModified: '2026-12-28',
+      dateModified: '2026-12-31',
       mainEntity: {
         '@id': `${SITE_URL}/#person`,
       },
